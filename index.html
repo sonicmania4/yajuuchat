@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>先輩チャットボット</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{
+  margin:0;
+  font-family:system-ui;
+  background:#111;
+  color:#fff;
+  display:grid;
+  place-items:center;
+  height:100vh;
+}
+.app{
+  width:min(720px,95vw);
+  background:#1b1b1b;
+  border-radius:16px;
+  padding:12px;
+  display:flex;
+  flex-direction:column;
+}
+.chat{
+  flex:1;
+  overflow:auto;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  padding:10px;
+}
+.msg{
+  padding:8px 12px;
+  border-radius:12px;
+  max-width:75%;
+}
+.me{align-self:flex-end;background:#2563eb;}
+.bot{align-self:flex-start;background:#333;}
+.bar{display:flex;gap:8px;margin-top:8px;}
+input{
+  flex:1;
+  padding:10px;
+  border-radius:10px;
+  border:none;
+}
+button{
+  padding:10px 14px;
+  border:none;
+  border-radius:10px;
+  background:#22c55e;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+  <div class="chat" id="chat"></div>
+
+  <div class="bar">
+    <input id="input" placeholder="話しかけて…" />
+    <button id="send">送信</button>
+  </div>
+</div>
+
+<script>
+const chat = document.getElementById("chat");
+const input = document.getElementById("input");
+const send = document.getElementById("send");
+
+function add(text, who){
+  const d=document.createElement("div");
+  d.className="msg "+who;
+  d.textContent=text;
+  chat.appendChild(d);
+  chat.scrollTop=chat.scrollHeight;
+}
+
+function pick(arr){
+  return arr[Math.floor(Math.random()*arr.length)];
+}
+
+/* ========= 語録ここ ========= */
+const goroku = [
+
+  "いいゾ〜これ",
+  "やりますねぇ！",
+  "まずうちさぁ…",
+  "お、そうだな",
+  "ありがとナス！",
+  "ファッ！？",
+  "うせやろ…",
+  "なんで？（疑問）",
+  "多少はね？",
+  "これもうわかんねぇな",
+  "ほら見ろよ見ろよ",
+  "ダメみたいですね",
+  "当たり前だよなぁ？",
+  "そうだよ（便乗）",
+  "あーもうめちゃくちゃだよ",
+  "イキスギィ！",
+  "しょうがねぇなぁ（悟り）",
+  "やっぱ好きなんすねぇ",
+  "それ一番言われてるから",
+  "お前のことが好きだったんだよ！",
+  "はっきりわかんだね",
+  "仕方ないね",
+  "おまたせ",
+  "じゃけん夜行きましょうね〜",
+  "これもう半分才能だろ",
+  "はえ〜すっごい",
+  "サンキューナス！",
+  "おっ大丈夫か大丈夫か",
+  "まぁええやろ",
+  "流れ変わったな",
+  "神回だわこれ",
+  "強い（確信）"
+];
+/* ======================== */
+
+function reply(){
+  return pick(goroku);
+}
+
+function sendMsg(){
+  const t=input.value.trim();
+  if(!t)return;
+
+  add(t,"me");
+  input.value="";
+
+  setTimeout(()=>{
+    add(reply(),"bot");
+  },300);
+}
+
+send.onclick=sendMsg;
+input.onkeydown=(e)=>{ if(e.key==="Enter") sendMsg(); };
+
+add("よう、話しかけてくれよな〜頼むよ〜","bot");
+</script>
+</body>
+</html>
